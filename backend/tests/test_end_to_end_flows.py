@@ -219,7 +219,7 @@ def test_routes_and_frontend_assets():
     static_dir = Path(__file__).resolve().parent.parent / "app" / "static"
     index_html = (static_dir / "index.html").read_text(encoding="utf-8")
     app_js = (static_dir / "js" / "app.js").read_text(encoding="utf-8")
-    assert "SecureAPK Framework" in index_html
+    assert "SecureAPK — Android APK Security Analyzer" in index_html
     assert "btn-new-analysis" in index_html
     assert "renderSingleDashboard" in app_js
     assert "renderMultiDashboard" in app_js

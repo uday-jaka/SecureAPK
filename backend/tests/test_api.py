@@ -7,7 +7,7 @@ client = TestClient(app)
 def test_frontend_serving():
     response = client.get("/")
     assert response.status_code == 200
-    assert "SecureAPK Framework" in response.text
+    assert "SecureAPK — Android APK Security Analyzer" in response.text
 
 def test_static_files():
     response = client.get("/static/css/style.css")
