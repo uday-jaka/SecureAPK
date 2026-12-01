@@ -1,0 +1,24 @@
+# SecureAPK — Phase 1 dependencies
+# Pinned to exact versions for reproducibility.
+# Add new dependencies only when a phase explicitly requires them.
+
+# Android binary XML (AXML) decoder — required for AndroidManifest.xml parsing
+# axml is dependency-free and pure-Python (lxml is installed as a transitive dep)
+axml==0.0.2
+
+# Web framework
+fastapi==0.115.14
+
+# ASGI server
+uvicorn==0.34.3
+
+# Required by FastAPI for multipart/form-data (UploadFile) support
+python-multipart==0.0.20
+
+# Testing
+pytest==8.3.5
+httpx==0.28.1          # Required by FastAPI's TestClient (async-capable HTTP client)
+androguard==4.1.4
+
+# PDF Generation
+reportlab==4.3.1

@@ -1,0 +1,37 @@
+# Python & Virtual Environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Runtime & Uploaded Data
+backend/data/uploads/
+backend/data/extracted/
+backend/data/results/
+backend/data/reports/
+backend/data/research/
+backend/data/secureapk.db
+*.db
+
+# Scratch / Legacy / Large Artifacts
+backend/backend/
+backend/codebase_dump.txt
+backend/structure.json
+backend/scratch_*.py
+backend/inspect_dataset.py
+backend/check_apks.py
+backend/analyze.py
+backend/generate_handoff.py
+backend/test_*.py
+inspect_dataset.py
+class_cols.json
+cols.json
+New folder/
+PPT_HANDOFF/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

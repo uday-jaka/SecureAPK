@@ -1,0 +1,16 @@
+.venv/
+.pytest_cache/
+__pycache__/
+*.pyc
+secureapk.db
+backend/data/
+class_cols.json
+cols.json
+inspect_dataset.py
+scratch_experiment.py
+backend/run_experiment.py
+.git/
+.gitignore
+*.md
+!README.md
+!DEPLOYMENT.md

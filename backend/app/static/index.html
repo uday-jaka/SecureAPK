@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureAPK Framework</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+    <header class="app-header">
+        <div class="container header-container">
+            <div class="brand-group">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <path d="m9 12 2 2 4-4"></path>
+                    </svg>
+                </span>
+                <div>
+                    <h1>SecureAPK</h1>
+                    <p>Android APK Security Analyzer</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">
+                    <span id="theme-icon" aria-hidden="true"></span>
+                    <span id="theme-label">Dark</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- LANDING PAGE -->
+        <section id="view-landing" class="view active">
+            <div class="hero-section text-center">
+                <div class="hero-kicker">Safe Static Analysis</div>
+                <h2>Check Android APKs <span class="hero-gradient">before you install</span></h2>
+                <p>Inspect permissions, privacy exposure, and cross-app risks without running the app.</p>
+            </div>
+            <div class="mode-cards">
+                <div class="mode-card" id="mode-single" role="button" tabindex="0">
+                    <div>
+                        <div class="mode-card-head">
+                            <span class="mode-icon mode-icon-blue" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <path d="m9 15 2 2 4-4"></path>
+                                </svg>
+                            </span>
+                            <div>
+                                <h3>Single APK</h3>
+                                <span class="mode-tag">Safety &amp; Privacy</span>
+                            </div>
+                        </div>
+                        <p class="mode-desc">Scan one APK for risky permissions, trackers, and a clear install verdict.</p>
+                    </div>
+                    <div class="mode-cta"><span>Scan an APK</span><span>&rarr;</span></div>
+                </div>
+                <div class="mode-card highlight-card" id="mode-multi" role="button" tabindex="0">
+                    <div>
+                        <div class="mode-card-head">
+                            <span class="mode-icon mode-icon-purple" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="6" cy="6" r="3"></circle>
+                                    <circle cx="18" cy="6" r="3"></circle>
+                                    <circle cx="12" cy="18" r="3"></circle>
+                                    <line x1="8.5" y1="7.5" x2="15.5" y2="7.5"></line>
+                                    <line x1="7.5" y1="8.5" x2="10.8" y2="15.3"></line>
+                                    <line x1="16.5" y1="8.5" x2="13.2" y2="15.3"></line>
+                                </svg>
+                            </span>
+                            <div>
+                                <h3>Multi-APK</h3>
+                                <span class="mode-tag mode-tag-purple">Cross-App Security</span>
+                            </div>
+                        </div>
+                        <p class="mode-desc">Compare 2 or more APKs to spot app-to-app links and permission misuse.</p>
+                    </div>
+                    <div class="mode-cta mode-cta-purple"><span>Compare APKs</span><span>&rarr;</span></div>
+                </div>
+            </div>
+            <div class="trust-strip">
+                <div class="trust-item"><span class="trust-dot dot-mint"></span><span>Permissions &amp; Trackers</span></div>
+                <div class="trust-item"><span class="trust-dot dot-blue"></span><span>Clear Risk Score (/10)</span></div>
+                <div class="trust-item"><span class="trust-dot dot-indigo"></span><span>Instant PDF Report</span></div>
+            </div>
+        </section>
+
+        <!-- SINGLE APK UPLOAD VIEW -->
+        <section id="view-upload-single" class="view">
+            <div class="card upload-panel">
+                <button class="btn btn-link btn-back mb-3" data-target="view-landing">&larr; Back</button>
+                <h2>Scan Single APK</h2>
+                <div class="upload-area mt-3" id="drop-zone-single">
+                    <div class="upload-icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <input type="file" id="apk-file-single" accept=".apk" style="display: none;">
+                    <button id="btn-browse-single" class="btn primary">Choose APK</button>
+                    <p class="mt-2 text-muted">or drag and drop here</p>
+                    <p id="file-name-single" class="mt-2 text-emphasis">No file selected</p>
+                    <p class="text-small text-muted mt-1">.apk up to 200 MB</p>
+                </div>
+                <div class="actions mt-3">
+                    <button id="btn-analyze-single" class="btn primary full-width" disabled>Analyze APK</button>
+                </div>
+                <div id="upload-feedback-single" class="feedback mt-2"></div>
+            </div>
+        </section>
+
+        <!-- MULTI APK UPLOAD VIEW -->
+        <section id="view-upload-multi" class="view">
+            <div class="card upload-panel">
+                <button class="btn btn-link btn-back mb-3" data-target="view-landing">&larr; Back</button>
+                <h2>Compare Multiple APKs</h2>
+                <p class="text-muted mt-1">Select 2 or more distinct APKs to check cross-app communication and privilege risks.</p>
+                <div class="upload-area mt-3" id="drop-zone-multi">
+                    <div class="upload-icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <input type="file" id="apk-file-multi" accept=".apk" multiple style="display: none;">
+                    <button id="btn-browse-multi" class="btn primary">Choose APKs</button>
+                    <p class="mt-2 text-muted">or drag and drop multiple files here</p>
+                    <p class="text-small text-muted mt-1">.apk up to 200 MB each</p>
+                </div>
+                <div id="multi-file-list" class="file-list mt-3"></div>
+                <div class="actions mt-3">
+                    <button id="btn-analyze-multi" class="btn primary full-width" disabled>Compare APKs</button>
+                </div>
+                <div id="upload-feedback-multi" class="feedback mt-2"></div>
+            </div>
+        </section>
+
+        <!-- ANALYSIS STATUS VIEW -->
+        <section id="view-status" class="view">
+            <div class="card text-center status-card">
+                <div class="scan-loader" aria-hidden="true">
+                    <div class="scan-pulse"></div>
+                    <div class="scan-core">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <h2>Analyzing APK</h2>
+                <p class="text-muted text-small mt-1"><span id="status-job-id" class="text-emphasis">Starting</span></p>
+
+                <div class="pipeline-progress">
+                    <div class="step step-active" id="step-upload">Upload <span class="badge">✓</span></div>
+                    <div class="step" id="step-extract">Extract <span class="badge">○</span></div>
+                    <div class="step" id="step-manifest">Manifest <span class="badge">○</span></div>
+                    <div class="step" id="step-components">Permissions <span class="badge">○</span></div>
+                    <div class="step" id="step-icc">App Links <span class="badge">○</span></div>
+                    <div class="step" id="step-security">Risk Score <span class="badge">○</span></div>
+                    <div class="step" id="step-report">Report <span class="badge">○</span></div>
+                </div>
+
+                <div class="flex-between mt-3" style="margin-bottom: 8px;">
+                    <span id="status-text" class="text-muted text-small">Inspecting file safely...</span>
+                    <span id="status-percent" class="text-emphasis">0%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="status-progress-bar"></div>
+                </div>
+                <div id="status-error" class="feedback hidden mt-3"></div>
+                <div id="status-actions" class="mt-3 hidden">
+                    <p class="text-muted text-small" style="margin-bottom: 10px;">The scan could not be completed. Click Back to Home and re-upload valid .apk file(s).</p>
+                    <button class="btn secondary btn-new-analysis" type="button">&larr; Back to Home</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SINGLE APK DASHBOARD VIEW -->
+        <section id="view-dashboard-single" class="view">
+            <div class="dashboard-header mb-3 flex-between">
+                <h2>Safety Report</h2>
+                <div class="dashboard-actions">
+                    <button class="btn btn-link btn-new-analysis" type="button">&larr; New Scan</button>
+                    <button id="btn-report-single" class="btn secondary">Download PDF</button>
+                </div>
+            </div>
+            <div class="dashboard-layout" id="dashboard-layout-single"></div>
+        </section>
+
+        <!-- MULTI APK DASHBOARD VIEW -->
+        <section id="view-dashboard-multi" class="view">
+            <div class="dashboard-header mb-3 flex-between">
+                <h2>Cross-App Report</h2>
+                <div class="dashboard-actions">
+                    <button class="btn btn-link btn-new-analysis" type="button">&larr; New Scan</button>
+                    <button id="btn-report-multi" class="btn secondary">Download PDF</button>
+                </div>
+            </div>
+            <div class="dashboard-layout" id="dashboard-layout-multi"></div>
+        </section>
+    </main>
+
+    <template id="tpl-dashboard-content">
+        <nav class="sidebar card">
+            <ul class="nav-list nav-list-dynamic"></ul>
+        </nav>
+        <div class="content-area content-area-dynamic"></div>
+    </template>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
